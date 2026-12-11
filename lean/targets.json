@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-084015-AE11-CopositiveChannelPositivePartialTransposeValueMultiplicativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A_1,A_2,B_1,B_2$ be arbitrary nonzero finite-dimensional complex Hilbert spaces. For every pair of completely positive trace-preserving maps $\\mathcal M\\colon\\mathcal L(A_1)\\to\\mathcal L(B_1)$ and $\\mathcal N\\colon\\mathcal L(A_2)\\to\\mathcal L(B_2)$, assume that at least one of $T_{B_1}\\circ\\mathcal M$ and $T_{B_2}\\circ\\mathcal N$ is completely positive, where $T_{B_i}$ is matrix transposition in a fixed orthonormal basis of $B_i$. Is it always true that\n$$\n\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal M\\otimes\\mathcal N)\n=\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal M)\\,\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal N)?\n$$\nFor the product channel, the input is $A_1\\otimes A_2$ and the output is $B_1\\otimes B_2$.",
+          "title": "Is the PPT communication value multiplicative when at least one channel is copositive?",
+          "value": "The question asks whether a positive partial transpose of one channel’s Choi matrix suffices for the semidefinite relaxation of communication value to be multiplicative under parallel composition."
+        },
+        "zh": {
+          "statement": "设 $A_1,A_2,B_1,B_2$ 为任意非零有限维复希尔伯特空间。对任意两个完全正保迹映射 $\\mathcal M\\colon\\mathcal L(A_1)\\to\\mathcal L(B_1)$ 和 $\\mathcal N\\colon\\mathcal L(A_2)\\to\\mathcal L(B_2)$，假设 $T_{B_1}\\circ\\mathcal M$ 与 $T_{B_2}\\circ\\mathcal N$ 中至少一个完全正，其中 $T_{B_i}$ 表示在 $B_i$ 的固定标准正交基下取矩阵转置。是否总有\n$$\n\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal M\\otimes\\mathcal N)\n=\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal M)\\,\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal N)?\n$$\n乘积信道的输入为 $A_1\\otimes A_2$，输出为 $B_1\\otimes B_2$。",
+          "title": "至少一个信道共正时，PPT 松弛的通信值是否满足乘性？",
+          "value": "本题问，只要求一个信道的 Choi 矩阵具有正部分转置，是否便足以保证通信值的半定规划松弛在并行组合时满足乘性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric Chitambar",
+          "Ian George",
+          "Brian Doolittle",
+          "Marius Junge"
+        ],
+        "locator": "Section Seven, subsection A, page fourteen, first paragraph after Corollary Six.",
+        "path": "README.md",
+        "prior_credit": "Chitambar, George, Doolittle, and Junge posed the question in the first version of their preprint. Their Corollary Six establishes multiplicativity when both channels are copositive.",
+        "revision": "cade0a3ec427959acb7c7c13e1c41ad445329469",
+        "sha256": "941f9b85324aef51723adb379c2eb970dce79fb2fa8274e76abb43566d593208"
+      },
+      "state": "preparing",
+      "target_digest": "d8cc067e6ce89d7ca214da64f652a9723bd14e31cee89e2187a272a9ad537422"
+    }
+  }
 }
