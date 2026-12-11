@@ -24,6 +24,30 @@
           "value": "本题问，只要求一个信道的 Choi 矩阵具有正部分转置，是否便足以保证通信值的半定规划松弛在并行组合时满足乘性。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is permitted. Zero dimension and pairs with neither factor copositive are excluded by the hypotheses. The case with both factors copositive is covered by the paper.",
+        "correspondence": {
+          "conclusion": "The equality compares the positive-partial-transpose relaxation for the parallel channel with the product of that same relaxation for the two factor channels.",
+          "correspondence": "The frozen Choi normalization traces out the output. The optimization constraints trace out the input and require positivity before and after output transpose. The grouping in the entrywise product is the one for the product channel.",
+          "definitions": "The input-first unnormalized Choi convention is on page three. The positive partial transpose cone is described on page four, and the precise primal program and output-transpose convention are on page fourteen.",
+          "hypotheses": "The frozen formulation ranges over pairs of channels on four nonzero finite-dimensional complex spaces. It requires complete positivity after output transposition for at least one of the channels.",
+          "reviewer": "site-review-GPaikwUk58Bo7sl5udkHni66bXl_8cZTt8MkmTFzsl8",
+          "scope": "The original one-factor question is equivalent to the inclusive formulation given the special case in Corollary Six. The unassisted and symmetric-extendable problems and the entanglement-assisted dimension bound have different scopes.",
+          "source_statement": "The September 2021 first arXiv version poses the one-copositive-channel question on page fourteen in the first paragraph after Corollary Six."
+        },
+        "dependencies": "The review uses finite-dimensional Choi correspondence, the explicit primal program, and matrix tensor regrouping. The declaration imports Mathlib. Lean elaboration belongs to the server.",
+        "domains": "All four dimensions are positive natural numbers. Finite complex matrices encode the channels and optimization variables, and objective values are real.",
+        "evidence": {
+          "audit_sha256": "dd1af26cc38c57bf72cf7ae2b5bed2680f300fcc967d69fd2919b9040395fb2e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "12149e64df23eca3bc6c919fb553cc9baac8454d0323ac1a556d95a389b7e39a"
+        },
+        "nonvacuity": "Replacer channels supply copositive factors in every pair of positive dimensions. The normalized identity is a feasible optimization variable, and positivity with fixed trace bounds the feasible set.",
+        "preparer": "site-publication-cade0a3ec427959acb7c7c13e1c41ad445329469",
+        "reviewer": "site-review-GPaikwUk58Bo7sl5udkHni66bXl_8cZTt8MkmTFzsl8",
+        "source_sha256": "941f9b85324aef51723adb379c2eb970dce79fb2fa8274e76abb43566d593208",
+        "target_digest": "d8cc067e6ce89d7ca214da64f652a9723bd14e31cee89e2187a272a9ad537422"
+      },
       "source": {
         "authors": [
           "Eric Chitambar",
@@ -37,7 +61,7 @@
         "revision": "cade0a3ec427959acb7c7c13e1c41ad445329469",
         "sha256": "941f9b85324aef51723adb379c2eb970dce79fb2fa8274e76abb43566d593208"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d8cc067e6ce89d7ca214da64f652a9723bd14e31cee89e2187a272a9ad537422"
     }
   }
