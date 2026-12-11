@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A_1,A_2,B_1,B_2$ be arbitrary nonzero finite-dimensional complex Hilbert spaces.",
+      "id": "finite-domains",
+      "lean_fragment": "  ∀ (a₁ b₁ a₂ b₂ : ℕ), 0 < a₁ → 0 < b₁ → 0 < a₂ → 0 < b₂ →\n    ∀ (J : Matrix (Fin a₁ × Fin b₁) (Fin a₁ × Fin b₁) ℂ)\n      (K : Matrix (Fin a₂ × Fin b₂) (Fin a₂ × Fin b₂) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a channel $\\mathcal Q\\colon\\mathcal L(A)\\to\\mathcal L(B)$, use the unnormalized Choi matrix $J_{\\mathcal Q}=\\sum_{i,j} E_{ij}\\otimes\\mathcal Q(E_{ij})$, with $E_{ij}=|i\\rangle\\langle j|$ in a fixed orthonormal basis of $A$. Then $J_{\\mathcal Q}\\succeq 0$ and $\\operatorname{Tr}_B J_{\\mathcal Q}=I_A$.",
+      "id": "channel-choi",
+      "lean_fragment": "      J.PosSemidef → traceOutput J = (1 : Matrix (Fin a₁) (Fin a₁) ℂ) →\n      K.PosSemidef → traceOutput K = (1 : Matrix (Fin a₂) (Fin a₂) ℂ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\Gamma_B=\\operatorname{id}_{\\mathcal L(A)}\\otimes T_B$ for partial transpose on the output. A channel is copositive here precisely when $\\Gamma_B(J_{\\mathcal Q})\\succeq 0$.",
+      "id": "output-transpose",
+      "lean_fragment": "  let transposeOutput {ι ο : Type}\n      (X : Matrix (ι × ο) (ι × ο) ℂ) : Matrix (ι × ο) (ι × ο) ℂ :=\n    fun p q => X (p.1, q.2) (q.1, p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "assume that at least one of $T_{B_1}\\circ\\mathcal M$ and $T_{B_2}\\circ\\mathcal N$ is completely positive, where $T_{B_i}$ is matrix transposition in a fixed orthonormal basis of $B_i$.",
+      "id": "one-copositive-factor",
+      "lean_fragment": "      ((transposeOutput J).PosSemidef ∨ (transposeOutput K).PosSemidef) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal Q)\n=\\max\\left\\{\\operatorname{Tr}[J_{\\mathcal Q}\\Omega]\\ \\middle|\\ \n\\Omega\\succeq 0,\\ \\Gamma_B(\\Omega)\\succeq 0,\\ \\operatorname{Tr}_A\\Omega=I_B\\right\\}.\n$$\nThe optimization is over all operators $\\Omega$ on $A\\otimes B$, with $\\succeq 0$ denoting positive semidefiniteness.",
+      "id": "ppt-value",
+      "lean_fragment": "  let pptValue {ι ο : Type} [Fintype ι] [Fintype ο] [DecidableEq ι] [DecidableEq ο]\n      (J : Matrix (ι × ο) (ι × ο) ℂ) : ℝ :=\n    sSup {r : ℝ | ∃ X : Matrix (ι × ο) (ι × ο) ℂ,\n      X.PosSemidef ∧ (transposeOutput X).PosSemidef ∧\n      traceInput X = (1 : Matrix ο ο ℂ) ∧ r = (Matrix.trace (J * X)).re}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the product channel, the input is $A_1\\otimes A_2$ and the output is $B_1\\otimes B_2$.",
+      "id": "parallel-channel",
+      "lean_fragment": "  let tensorChoi {ι₁ ο₁ ι₂ ο₂ : Type}\n      (J : Matrix (ι₁ × ο₁) (ι₁ × ο₁) ℂ)\n      (K : Matrix (ι₂ × ο₂) (ι₂ × ο₂) ℂ) :\n      Matrix ((ι₁ × ι₂) × (ο₁ × ο₂)) ((ι₁ × ι₂) × (ο₁ × ο₂)) ℂ :=\n    fun p q =>\n      J (p.1.1, p.2.1) (q.1.1, q.2.1) * K (p.1.2, p.2.2) (q.1.2, q.2.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal M\\otimes\\mathcal N)\n=\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal M)\\,\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal N)?\n$$",
+      "id": "multiplicativity-equality",
+      "lean_fragment": "      pptValue (tensorChoi J K) = pptValue J * pptValue K",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cade0a3ec427959acb7c7c13e1c41ad445329469",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes the authors’ one-factor question using finite complex Choi matrices and the primal optimization over positive operators with positive partial transpose.",
+      "credit": "Eric Chitambar, Ian George, Brian Doolittle, and Marius Junge posed the question after Corollary Six in the September 2021 first preprint. They established multiplicativity when both channels are copositive in that corollary.",
+      "motivation": "Parallel use raises the question of whether a single channel with positive partial transpose of its Choi matrix suffices to make the relaxed communication value multiply.",
+      "statement": "Let $A_1,A_2,B_1,B_2$ be arbitrary nonzero finite-dimensional complex Hilbert spaces. For every pair of completely positive trace-preserving maps $\\mathcal M\\colon\\mathcal L(A_1)\\to\\mathcal L(B_1)$ and $\\mathcal N\\colon\\mathcal L(A_2)\\to\\mathcal L(B_2)$, assume that at least one of $T_{B_1}\\circ\\mathcal M$ and $T_{B_2}\\circ\\mathcal N$ is completely positive, where $T_{B_i}$ is matrix transposition in a fixed orthonormal basis of $B_i$. Is it always true that\n$$\n\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal M\\otimes\\mathcal N)\n=\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal M)\\,\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal N)?\n$$\nFor the product channel, the input is $A_1\\otimes A_2$ and the output is $B_1\\otimes B_2$.",
+      "title": "Is the PPT communication value multiplicative when at least one channel is copositive?"
+    },
+    "zh": {
+      "contribution": "本站将原作者的单因子共正问题表述为有限维复 Choi 矩阵上的命题。通信值的松弛采用原文在正部分转置锥上的原始优化。",
+      "credit": "Eric Chitambar、Ian George、Brian Doolittle 和 Marius Junge 在二〇二一年九月首版预印本的推论六后提出此问。同一推论证明了两个信道均共正时的乘性。",
+      "motivation": "并行使用两个量子信道时，一个信道的 Choi 矩阵具有正部分转置，是否便足以使松弛后的通信值等于各自数值的乘积？",
+      "statement": "设 $A_1,A_2,B_1,B_2$ 为任意非零有限维复希尔伯特空间。对任意两个完全正保迹映射 $\\mathcal M\\colon\\mathcal L(A_1)\\to\\mathcal L(B_1)$ 和 $\\mathcal N\\colon\\mathcal L(A_2)\\to\\mathcal L(B_2)$，假设 $T_{B_1}\\circ\\mathcal M$ 与 $T_{B_2}\\circ\\mathcal N$ 中至少一个完全正，其中 $T_{B_i}$ 表示在 $B_i$ 的固定标准正交基下取矩阵转置。是否总有\n$$\n\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal M\\otimes\\mathcal N)\n=\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal M)\\,\\operatorname{cv}_{\\mathrm{PPT}}(\\mathcal N)?\n$$\n乘积信道的输入为 $A_1\\otimes A_2$，输出为 $B_1\\otimes B_2$。",
+      "title": "至少一个信道共正时，PPT 松弛的通信值是否满足乘性？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-084015-AE11-CopositiveChannelPositivePartialTransposeValueMultiplicativity",
+  "review_scope": {
+    "boundary_cases": "Dimension one is permitted. Zero dimension and pairs with neither factor copositive are excluded by the hypotheses. The case with both factors copositive is covered by the paper.",
+    "correspondence": {
+      "conclusion": "The equality compares the positive-partial-transpose relaxation for the parallel channel with the product of that same relaxation for the two factor channels.",
+      "correspondence": "The frozen Choi normalization traces out the output. The optimization constraints trace out the input and require positivity before and after output transpose. The grouping in the entrywise product is the one for the product channel.",
+      "definitions": "The input-first unnormalized Choi convention is on page three. The positive partial transpose cone is described on page four, and the precise primal program and output-transpose convention are on page fourteen.",
+      "hypotheses": "The frozen formulation ranges over pairs of channels on four nonzero finite-dimensional complex spaces. It requires complete positivity after output transposition for at least one of the channels.",
+      "reviewer": "site-review-GPaikwUk58Bo7sl5udkHni66bXl_8cZTt8MkmTFzsl8",
+      "scope": "The original one-factor question is equivalent to the inclusive formulation given the special case in Corollary Six. The unassisted and symmetric-extendable problems and the entanglement-assisted dimension bound have different scopes.",
+      "source_statement": "The September 2021 first arXiv version poses the one-copositive-channel question on page fourteen in the first paragraph after Corollary Six."
+    },
+    "dependencies": "The review uses finite-dimensional Choi correspondence, the explicit primal program, and matrix tensor regrouping. The declaration imports Mathlib. Lean elaboration belongs to the server.",
+    "domains": "All four dimensions are positive natural numbers. Finite complex matrices encode the channels and optimization variables, and objective values are real.",
+    "nonvacuity": "Replacer channels supply copositive factors in every pair of positive dimensions. The normalized identity is a feasible optimization variable, and positivity with fixed trace bounds the feasible set.",
+    "preparer": "site-publication-cade0a3ec427959acb7c7c13e1c41ad445329469",
+    "reviewer": "site-review-GPaikwUk58Bo7sl5udkHni66bXl_8cZTt8MkmTFzsl8",
+    "source_sha256": "941f9b85324aef51723adb379c2eb970dce79fb2fa8274e76abb43566d593208",
+    "target_digest": "d8cc067e6ce89d7ca214da64f652a9723bd14e31cee89e2187a272a9ad537422"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric Chitambar",
+      "Ian George",
+      "Brian Doolittle",
+      "Marius Junge"
+    ],
+    "locator": "Section Seven, subsection A, page fourteen, first paragraph after Corollary Six.",
+    "path": "README.md",
+    "prior_credit": "Chitambar, George, Doolittle, and Junge posed the question in the first version of their preprint. Their Corollary Six establishes multiplicativity when both channels are copositive.",
+    "revision": "cade0a3ec427959acb7c7c13e1c41ad445329469",
+    "sha256": "941f9b85324aef51723adb379c2eb970dce79fb2fa8274e76abb43566d593208"
+  },
+  "source_digest": "941f9b85324aef51723adb379c2eb970dce79fb2fa8274e76abb43566d593208",
+  "sources": {
+    "README.md": {
+      "sha256": "941f9b85324aef51723adb379c2eb970dce79fb2fa8274e76abb43566d593208"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  let transposeOutput {ι ο : Type}\n      (X : Matrix (ι × ο) (ι × ο) ℂ) : Matrix (ι × ο) (ι × ο) ℂ :=\n    fun p q => X (p.1, q.2) (q.1, p.2)\n  let traceInput {ι ο : Type} [Fintype ι]\n      (X : Matrix (ι × ο) (ι × ο) ℂ) : Matrix ο ο ℂ :=\n    fun b bAlt => ∑ a : ι, X (a, b) (a, bAlt)\n  let traceOutput {ι ο : Type} [Fintype ο]\n      (X : Matrix (ι × ο) (ι × ο) ℂ) : Matrix ι ι ℂ :=\n    fun a aAlt => ∑ b : ο, X (a, b) (aAlt, b)\n  let pptValue {ι ο : Type} [Fintype ι] [Fintype ο] [DecidableEq ι] [DecidableEq ο]\n      (J : Matrix (ι × ο) (ι × ο) ℂ) : ℝ :=\n    sSup {r : ℝ | ∃ X : Matrix (ι × ο) (ι × ο) ℂ,\n      X.PosSemidef ∧ (transposeOutput X).PosSemidef ∧\n      traceInput X = (1 : Matrix ο ο ℂ) ∧ r = (Matrix.trace (J * X)).re}\n  let tensorChoi {ι₁ ο₁ ι₂ ο₂ : Type}\n      (J : Matrix (ι₁ × ο₁) (ι₁ × ο₁) ℂ)\n      (K : Matrix (ι₂ × ο₂) (ι₂ × ο₂) ℂ) :\n      Matrix ((ι₁ × ι₂) × (ο₁ × ο₂)) ((ι₁ × ι₂) × (ο₁ × ο₂)) ℂ :=\n    fun p q =>\n      J (p.1.1, p.2.1) (q.1.1, q.2.1) * K (p.1.2, p.2.2) (q.1.2, q.2.2)\n  ∀ (a₁ b₁ a₂ b₂ : ℕ), 0 < a₁ → 0 < b₁ → 0 < a₂ → 0 < b₂ →\n    ∀ (J : Matrix (Fin a₁ × Fin b₁) (Fin a₁ × Fin b₁) ℂ)\n      (K : Matrix (Fin a₂ × Fin b₂) (Fin a₂ × Fin b₂) ℂ),\n      J.PosSemidef → traceOutput J = (1 : Matrix (Fin a₁) (Fin a₁) ℂ) →\n      K.PosSemidef → traceOutput K = (1 : Matrix (Fin a₂) (Fin a₂) ℂ) →\n      ((transposeOutput J).PosSemidef ∨ (transposeOutput K).PosSemidef) →\n      pptValue (tensorChoi J K) = pptValue J * pptValue K\n",
+    "state": "preparing",
+    "target_digest": "d8cc067e6ce89d7ca214da64f652a9723bd14e31cee89e2187a272a9ad537422"
+  },
+  "target_id": "proposition"
+}

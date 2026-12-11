@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included for any input or output. Dimension zero is excluded by the nonzero Hilbert-space convention.",
+      "clause": "finite-domains",
+      "conclusion": "The multiplicativity equality is asserted uniformly for all eligible choices of the four dimensions and both channels.",
+      "definitions": "Choosing orthonormal coordinates identifies each nonzero finite-dimensional complex Hilbert space with the complex coordinate space of its dimension.",
+      "dependencies": "This uses the finite-dimensional convention in Section Two and the ordinary identification with an orthonormal coordinate basis.",
+      "hypotheses": "Each of the four inequalities with zero enforces exactly nonzero dimension. The two input and the two output dimensions may differ.",
+      "nonvacuity": "Taking all four dimensions to be one and both channels to be the scalar identity meets every domain requirement.",
+      "quantifiers": "The universal quantification covers all four positive dimensions independently and every pair of matrices on those coordinate spaces.",
+      "scope_and_credit": "The original authors pose the question for finite-dimensional quantum channels. The Lean coordinate representation makes that implicit domain explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization also applies to one-dimensional inputs and outputs. It is trace preservation and imposes no unitality condition.",
+      "clause": "channel-choi",
+      "conclusion": "The universal statement ranges over precisely these channel Choi matrices by the finite-dimensional Choi correspondence.",
+      "definitions": "The unnormalized matrix is the sum of a matrix unit tensored with its image. Its indices put input first, and traceOutput sums diagonal output indices.",
+      "dependencies": "Section Two supplies the unnormalized input-first Choi convention. The finite-dimensional Choi theorem supplies the equivalence used to encode channels.",
+      "hypotheses": "Complete positivity is equivalent to the Choi matrix being positive semidefinite, and trace preservation is equivalent to its output partial trace being the input identity.",
+      "nonvacuity": "For any positive dimensions, the channel that replaces every input state by a fixed output state has a positive Choi matrix with the required output trace.",
+      "quantifiers": "Both arbitrary channel maps are represented by their own Choi matrices, with the conditions imposed independently on each matrix.",
+      "scope_and_credit": "The definitions come from the original authors. The coordinate constraints introduce no new restriction on either channel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-dimensional output the index exchange acts as the identity. Choosing a different orthonormal basis does not alter the positivity predicate.",
+      "clause": "output-transpose",
+      "conclusion": "Using the output transpose on the map corresponds to output partial transpose of its Choi matrix, with no conjugation or input transpose in the formula.",
+      "definitions": "The row and column output coordinates are exchanged with input coordinates held fixed, implementing the identity map on input tensored with ordinary output transpose.",
+      "dependencies": "The paper explicitly names the output system in its definition of partial transpose next to the primal and dual programs.",
+      "hypotheses": "The tensor factors use their fixed orthonormal bases. Copositivity tests the transposed Choi matrix for positive semidefiniteness.",
+      "nonvacuity": "The Choi matrix of a replacer channel is the input identity tensored with its output state. Transposition preserves positivity of the output state.",
+      "quantifiers": "For every input and output space pair, this operation acts on any matrix on the full tensor product of the two spaces.",
+      "scope_and_credit": "The transpose convention serves both channel copositivity and the positive-partial-transpose cone in the original formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs with neither factor copositive are outside the hypothesis. Pairs with both factors copositive are included and covered by the corollary.",
+      "clause": "one-copositive-factor",
+      "conclusion": "The requested equality must hold under either side of the disjunction. Corollary Six already settles the case where both sides hold.",
+      "definitions": "Complete positivity of the output-transpose composition is equivalent to positive semidefiniteness of the output partial transpose of the original Choi matrix.",
+      "dependencies": "This check uses the Choi correspondence, the output index swap, and the special case already established in Corollary Six.",
+      "hypotheses": "The two channel constraints are assumed before the inclusive disjunction of the two partial-transpose positivity predicates.",
+      "nonvacuity": "A replacer channel can be paired with the two-dimensional identity channel, whose partially transposed Choi matrix is the swap and has a negative eigenvalue.",
+      "quantifiers": "The implication ranges over both possibilities for the copositive factor. The other channel may be any completely positive trace-preserving map.",
+      "scope_and_credit": "The first paragraph following Corollary Six is the authors’ independent one-factor question. The corollary establishes the overlap case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive input dimension allows normalization by that dimension. The feasible positive matrices have fixed trace equal to the output dimension, so they are bounded.",
+      "clause": "ppt-value",
+      "conclusion": "Compactness of the nonempty feasible set and continuity of the trace pairing identify the real supremum in Lean with the maximum in the primal program.",
+      "definitions": "The objective is the real trace pairing of the fixed Choi matrix with the variable. The trace of a product of Hermitian matrices is real by cyclicity of trace.",
+      "dependencies": "This uses the cone described on page four and the primal constraints in Equation One Hundred Two. Equation One Hundred One prints the fixed symbol in the marginal where the primal program gives the optimization variable.",
+      "hypotheses": "The variable and its output partial transpose must be positive semidefinite, and its input partial trace must equal the output identity.",
+      "nonvacuity": "The full identity divided by the input dimension satisfies both positivity requirements and has the prescribed input partial trace.",
+      "quantifiers": "For each fixed Choi matrix, the set defining the value ranges over every complex matrix on the input-output space satisfying the three constraints.",
+      "scope_and_credit": "The reviewed value is the paper’s positive-partial-transpose relaxation. It keeps the trace objective and changes the admissible cone as specified by the authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One-dimensional factors still fit the same entry formula, and grouping does not require the two channels to have equal dimensions.",
+      "clause": "parallel-channel",
+      "conclusion": "The grouped matrix represents the Choi matrix of the product channel with the combined input and output tensor spaces named in the manuscript.",
+      "definitions": "The entry formula multiplies entries of the two factor Choi matrices and groups the two input indices together and the two output indices together.",
+      "dependencies": "The correspondence uses the unnormalized Choi formula on matrix units and the canonical permutation that groups input indices before output indices.",
+      "hypotheses": "Each matrix uses input-first coordinates in its own chosen product basis. No normalization coefficient is introduced in forming the tensor product.",
+      "nonvacuity": "The tensor product of two admissible Choi matrices is positive and has output partial trace equal to the tensor product of the input identities.",
+      "quantifiers": "The product is formed for every eligible pair of channel matrices, with both input and output dimensions allowed to vary independently.",
+      "scope_and_credit": "The tensor product is the parallel composition appearing in the authors’ corollary and in the immediately following question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Corollary Six covers the two-copositive case. The weaker requirement on the second factor retains the extra cases posed by the authors.",
+      "clause": "multiplicativity-equality",
+      "conclusion": "The Lean proposition fixes the equality as the positive direction of the original question. A disproof would have to refute that universal implication.",
+      "definitions": "The left side applies the same relaxation to the grouped product Choi matrix. The right side is the real product of the two single-channel relaxation values.",
+      "dependencies": "Meaning depends on the Choi convention, the positive-partial-transpose primal value, and the grouped product. No upstream proof is required to state it.",
+      "hypotheses": "The equality is conditioned on both factors being channels and at least one factor being copositive, exactly as in the preceding clauses.",
+      "nonvacuity": "Eligible pairs with one factor copositive and the other not copositive exist, and each relaxed value is defined by a nonempty compact optimization.",
+      "quantifiers": "The equality is the conclusion of a universal implication over all four positive dimensions and all pairs satisfying the channel and copositivity hypotheses.",
+      "scope_and_credit": "Credit for posing the question belongs to Chitambar, George, Doolittle, and Junge. Their Corollary Six supplies the two-copositive special case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "12149e64df23eca3bc6c919fb553cc9baac8454d0323ac1a556d95a389b7e39a",
+  "repository": "lean4human/L4H-20261211-084015-AE11-CopositiveChannelPositivePartialTransposeValueMultiplicativity",
+  "reviewer_operation": "site-review-GPaikwUk58Bo7sl5udkHni66bXl_8cZTt8MkmTFzsl8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the actual page-fourteen question, both channel conditions from page three, the output partial transpose, and all three primal constraints in Equation One Hundred Two. The only-one wording contributes the exactly-one cases, while Corollary Six covers both copositive. The frozen equality tests the full pair of channels under this inclusive condition and uses the regrouped Choi matrix of the product. The real supremum is the source maximum because the feasible set is nonempty and compact. The separate conjecture in Equation One Hundred and the neighboring cone and unassisted discussions are outside this question.",
+  "source_digest": "941f9b85324aef51723adb379c2eb970dce79fb2fa8274e76abb43566d593208",
+  "target_id": "proposition"
+}
